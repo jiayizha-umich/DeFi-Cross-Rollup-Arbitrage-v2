@@ -1,0 +1,246 @@
+{
+  "overall": {
+    "count": 122,
+    "numeric_count": 122,
+    "sum_net_profit_usd": 4362.098992196365,
+    "mean_net_profit_usd": 35.75490977210137,
+    "median_net_profit_usd": 0.05275307463656311,
+    "min_net_profit_usd": -24.736988264377032,
+    "max_net_profit_usd": 1587.223840310262,
+    "positive_count": 93,
+    "negative_count": 29,
+    "zero_count": 0
+  },
+  "per_chain": {
+    "arbitrum": {
+      "count": 38,
+      "numeric_count": 38,
+      "sum_net_profit_usd": 121.09485349788496,
+      "mean_net_profit_usd": 3.1867066709969714,
+      "median_net_profit_usd": 0.007801243218374999,
+      "min_net_profit_usd": -1.2939281669249971,
+      "max_net_profit_usd": 52.8205924568183,
+      "positive_count": 20,
+      "negative_count": 18,
+      "zero_count": 0
+    },
+    "base": {
+      "count": 68,
+      "numeric_count": 68,
+      "sum_net_profit_usd": 3735.6281038490392,
+      "mean_net_profit_usd": 54.935707409544705,
+      "median_net_profit_usd": 0.06956293410434344,
+      "min_net_profit_usd": -24.736988264377032,
+      "max_net_profit_usd": 1587.223840310262,
+      "positive_count": 57,
+      "negative_count": 11,
+      "zero_count": 0
+    },
+    "optimism": {
+      "count": 16,
+      "numeric_count": 16,
+      "sum_net_profit_usd": 505.3760348494426,
+      "mean_net_profit_usd": 31.586002178090165,
+      "median_net_profit_usd": 0.10779859986179519,
+      "min_net_profit_usd": 0.0004537401403654969,
+      "max_net_profit_usd": 297.7669143334033,
+      "positive_count": 16,
+      "negative_count": 0,
+      "zero_count": 0
+    }
+  },
+  "swap_count_distribution": {
+    "2": 89,
+    "3": 32,
+    "4": 1
+  },
+  "start_token_distribution": {
+    "WETH": 103,
+    "USDC": 14,
+    "WBTC": 5
+  },
+  "top_positive_examples": [
+    {
+      "chain": "base",
+      "net_profit_usd": 1587.223840310262,
+      "gross_profit_usd": 1587.2480549708164,
+      "gas_usd": 0.024214660554364997,
+      "swap_count": 2,
+      "summary": "base:USDC/WETH(v3) -> base:WETH/USDC(v3)",
+      "tx_hash": "0x6858355e0d77777812c032a33cc62a85bb57e0591061b4ddb77b64c89636e17d"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 1185.2731815848615,
+      "gross_profit_usd": 1187.8530129449775,
+      "gas_usd": 2.57983136011593,
+      "swap_count": 3,
+      "summary": "base:USDC/WETH(v3) -> base:WETH/ZORA(v3) -> base:ZORA/USDC(v3)",
+      "tx_hash": "0x22a14e2c004f5b2d44d783d99bb31ad1acc0f57540ba1d2ab58aa6e9898c992c"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 462.98671208693946,
+      "gross_profit_usd": 463.01092674749384,
+      "gas_usd": 0.024214660554364997,
+      "swap_count": 4,
+      "summary": "base:USDC/WETH(v3) -> base:WETH/USDC(v3) -> base:USDC/WETH(v3) -> base:WETH/USDC(v3)",
+      "tx_hash": "0x6858355e0d77777812c032a33cc62a85bb57e0591061b4ddb77b64c89636e17d"
+    },
+    {
+      "chain": "optimism",
+      "net_profit_usd": 297.7669143334033,
+      "gross_profit_usd": 297.76825837963645,
+      "gas_usd": 0.00134404623315997,
+      "swap_count": 2,
+      "summary": "optimism:USDC/WETH(v3) -> optimism:WETH/USDC(v3)",
+      "tx_hash": "0xf325653e9cc54fea26c225020c6860e9c7bf7bb5cd9d9eb720a7ba11e3ae65b9"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 191.3187345179509,
+      "gross_profit_usd": 191.33529365174468,
+      "gas_usd": 0.016559133793763246,
+      "swap_count": 2,
+      "summary": "base:USDC/WETH(v2) -> base:WETH/USDC(v3)",
+      "tx_hash": "0x351bce6dd71da52a102997444a12b7051daa46e79d65398372991233c9e00823"
+    },
+    {
+      "chain": "optimism",
+      "net_profit_usd": 186.95098557770982,
+      "gross_profit_usd": 186.9549026278265,
+      "gas_usd": 0.003917050116685114,
+      "swap_count": 2,
+      "summary": "optimism:USDC/WETH(v3) -> optimism:WETH/USDC(v3)",
+      "tx_hash": "0x0be92d32938eb13dc87c23fff5418abd87a3c81620e651f76a4c4c9fd455a196"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 171.71742728008599,
+      "gross_profit_usd": 172.67163364117735,
+      "gas_usd": 0.9542063610913557,
+      "swap_count": 2,
+      "summary": "base:USDC/WETH(v3) -> base:WETH/USDC(v3)",
+      "tx_hash": "0xbd4450565e1f523ebe389e1c6310ca2a0b93bdea368fe6ef4a3aff073c0313c6"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 54.01206559938212,
+      "gross_profit_usd": 54.07885406988512,
+      "gas_usd": 0.06678847050299594,
+      "swap_count": 2,
+      "summary": "base:WETH/VIRTUAL(v3) -> base:VIRTUAL/WETH(v2)",
+      "tx_hash": "0x4e2e071a00fc318ddaf4a146a4a16031bc16f2a2d8bacb7e5621d57dbe117db3"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": 52.8205924568183,
+      "gross_profit_usd": 52.832698539297695,
+      "gas_usd": 0.012106082479400001,
+      "swap_count": 3,
+      "summary": "arbitrum:WETH/USD\u20ae0(v3) -> arbitrum:USD\u20ae0/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x73bfb4154e8e74c2e64f9755195827188047a057c3196eb8b74ebb383c653e9a"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": 49.62606348765132,
+      "gross_profit_usd": 49.63512730391414,
+      "gas_usd": 0.009063816262819104,
+      "swap_count": 2,
+      "summary": "base:WETH/USDC(v3) -> base:USDC/WETH(v3)",
+      "tx_hash": "0xdf65ca278cddab0932aab6884bf5cd41bdd613fe1dbbcf3da8036ff25de72404"
+    }
+  ],
+  "top_negative_examples": [
+    {
+      "chain": "base",
+      "net_profit_usd": -24.736988264377032,
+      "gross_profit_usd": 0.07653949133309647,
+      "gas_usd": 24.81352775571013,
+      "swap_count": 2,
+      "summary": "base:WETH/VIRTUAL(v2) -> base:VIRTUAL/WETH(v3)",
+      "tx_hash": "0x2811de8b5b87776f8104af7d28f5df1077e47c83a5d713818ccad3b7e8f4cd1a"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": -2.153397856122171,
+      "gross_profit_usd": 0.05137677211658293,
+      "gas_usd": 2.204774628238754,
+      "swap_count": 3,
+      "summary": "base:WETH/VIRTUAL(v2) -> base:VIRTUAL/USDC(v3) -> base:USDC/WETH(v3)",
+      "tx_hash": "0xb022e23d7021d92928b0b7d77dda383747f8a98b7f252b6f0fae4f7b835a6543"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -1.2939281669249971,
+      "gross_profit_usd": 0.047555508431904876,
+      "gas_usd": 1.341483675356902,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x8fd94f8be18d82f6e696265df4a0856537834463a3a03353ba52ac1cd1e9f98b"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -1.2303667173203672,
+      "gross_profit_usd": 0.028571340934431064,
+      "gas_usd": 1.2589380582547982,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x426aaf41572febcf1978d47cfdcb4ccb11511e68dff0b4a07d60c2acaeceb087"
+    },
+    {
+      "chain": "base",
+      "net_profit_usd": -1.162687342802267,
+      "gross_profit_usd": 0.2501883708012638,
+      "gas_usd": 1.4128757136035308,
+      "swap_count": 2,
+      "summary": "base:WETH/USDC(v3) -> base:USDC/WETH(v3)",
+      "tx_hash": "0x06e6cdc9a0ba650eec4b12f8b92e8eaa0f520113f816bfa8a097188bde21da1d"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -0.9782282672280264,
+      "gross_profit_usd": 0.02624626573083477,
+      "gas_usd": 1.0044745329588611,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0xa32e55484cb13f1c43b6e4cdddbe8a015c3d06534b56d00159366b19e0235563"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -0.8499728151663122,
+      "gross_profit_usd": 0.025900634587440144,
+      "gas_usd": 0.8758734497537524,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x5c0437bd0c850de493dbf6618c27bc52caf27dd7c50b31472732d5707198c77b"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -0.7877804017854438,
+      "gross_profit_usd": 0.00088488855,
+      "gas_usd": 0.7886652903354439,
+      "swap_count": 3,
+      "summary": "arbitrum:WBTC/USDC(v3) -> arbitrum:USDC/WETH(v3) -> arbitrum:WETH/WBTC(v3)",
+      "tx_hash": "0x2c56394dcd86a882c3ed013f9daeadc62b7874cf160032de103acf005de96fe4"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -0.5115464411643749,
+      "gross_profit_usd": 0.05815782458221356,
+      "gas_usd": 0.5697042657465884,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x6da73ad7e0c41d4d9bcdc5f46b660de6765189f31f7eace3c9f09951cb26e687"
+    },
+    {
+      "chain": "arbitrum",
+      "net_profit_usd": -0.4387944630553327,
+      "gross_profit_usd": 0.018433684371113472,
+      "gas_usd": 0.4572281474264462,
+      "swap_count": 2,
+      "summary": "arbitrum:WETH/USDC(v3) -> arbitrum:USDC/WETH(v3)",
+      "tx_hash": "0x4224f08a605e9d8d6cc2ed1b572cc3039c7346845a6a14f8816f718b0cfc8d00"
+    }
+  ]
+}
