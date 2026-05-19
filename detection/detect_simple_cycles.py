@@ -124,7 +124,9 @@ def parse_v3_swap(log: dict, pool: dict) -> dict:
     }
 
 
-def detect_candidates(swaps: list[dict], reserve_addresses: set[str]) -> list[list[dict]]:
+def detect_candidates(
+    swaps: list[dict], reserve_addresses: set[str], max_cycle_len: int = 6
+) -> list[list[dict]]:
     candidates: list[list[dict]] = []
     seen = set()
 
@@ -142,6 +144,9 @@ def detect_candidates(swaps: list[dict], reserve_addresses: set[str]) -> list[li
             if previous["pool"] == current["pool"]:
                 break
 
+            # Hard cap cycle expansion to reduce per-transaction search time.
+            if len(sequence) >= max_cycle_len:
+                break
             sequence.append(current)
             if current["out_token"] == start["in_token"] and current["out_amount"] > start["in_amount"]:
                 signature = tuple(item["log_index"] for item in sequence)
@@ -242,7 +247,7 @@ def main() -> None:
 
         for tx_hash, swaps in progress(swaps_by_tx.items(), desc=f"{chain} analyze tx", leave=False):
             swaps = sorted(swaps, key=lambda item: item["log_index"])
-            candidates = detect_candidates(swaps, reserve_addresses)
+            candidates = detect_candidates(swaps, reserve_addresses, max_cycle_len=6)
 
             for candidate in candidates:
                 start = candidate[0]

@@ -17,10 +17,10 @@ Per rollup:
 
 ![Simulation dashboard](simulation_dashboard.png)
 
-- Single-chain opportunities: 14
-- Cross-chain opportunities: 16
-- single-chain: median $379, max $383
-- cross-chain: median $377, max $380
+- Single-chain opportunities: 50
+- Cross-chain opportunities: 30
+- single-chain: median $0.0000, max $0.0000
+- cross-chain: median $0.0000, max $0.0000
 
 Top simulated route:
-- $383 | base:WETH/CBBTC(v3) -> base:CBBTC/WETH(v3)
+- $0.0000 | optimism:WBTC/WETH(v3) -> optimism:WETH/USDT(v3) -> optimism:USDT/USDC(v3) -> optimism:USDC/WBTC(v3)

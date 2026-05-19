@@ -448,7 +448,9 @@ def plot_simulation_dashboard(single_rows: list[dict], cross_rows: list[dict]) -
     )
 
     fig.tight_layout(rect=(0, 0, 1, 0.97))
-    fig.savefig(SIMULATION_DASHBOARD, dpi=220, bbox_inches="tight")
+    # Avoid bbox_inches="tight" here: a single artist with a pathological extent can
+    # explode the computed tight bounding box and produce absurd output widths.
+    fig.savefig(SIMULATION_DASHBOARD, dpi=220)
     plt.close(fig)
 
 

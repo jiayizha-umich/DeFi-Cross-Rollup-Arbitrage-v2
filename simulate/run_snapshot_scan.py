@@ -24,55 +24,95 @@ from shared import (
     route_summary,
     write_json,
 )
+from simulate.amm_profit import fast_v2_optimum, ternary_search
 
 
-def route_multiplier(route: dict, states: dict) -> float | None:
-    state = states.get(route["chain"], {}).get(route["address"])
-    if state is None or "error" in state:
-        return None
-
-    decimal_factor = 10 ** (int(route["token_in_decimals"]) - int(route["token_out_decimals"]))
-
-    if route["version"] == "v2":
-        reserve0 = float(state["reserve0"])
-        reserve1 = float(state["reserve1"])
-        reserve_in = reserve0 if route["zero_for_one"] else reserve1
-        reserve_out = reserve1 if route["zero_for_one"] else reserve0
-        if reserve_in <= 0 or reserve_out <= 0:
+def build_simulation_path(path: list[dict], states: dict) -> list[dict] | None:
+    simulation_path: list[dict] = []
+    for route in path:
+        state = states.get(route["chain"], {}).get(route["address"])
+        if state is None or "error" in state:
             return None
-        return (reserve_out / reserve_in) * decimal_factor * 0.997
 
-    sqrt_price = float(state["sqrt_price_x96"]) / (2**96)
-    raw_price = sqrt_price * sqrt_price
-    fee_factor = 1.0 - (float(state["fee_tier"]) / 1_000_000.0)
-    if raw_price <= 0:
+        if route["version"] == "v2":
+            reserve0 = float(state["reserve0"])
+            reserve1 = float(state["reserve1"])
+            reserve_in = reserve0 if route["zero_for_one"] else reserve1
+            reserve_out = reserve1 if route["zero_for_one"] else reserve0
+            if reserve_in <= 0 or reserve_out <= 0:
+                return None
+            simulation_path.append(
+                {
+                    "version": "v2",
+                    "reserve_in": reserve_in,
+                    "reserve_out": reserve_out,
+                    "zero_for_one": route["zero_for_one"],
+                }
+            )
+            continue
+
+        if route["version"] == "v3":
+            liquidity = int(state["liquidity"])
+            sqrt_price_x96 = int(state["sqrt_price_x96"])
+            if liquidity <= 0 or sqrt_price_x96 <= 0:
+                return None
+            simulation_path.append(
+                {
+                    "version": "v3",
+                    "zero_for_one": route["zero_for_one"],
+                    "current_tick": int(state.get("tick", "0")),
+                    "current_price": sqrt_price_x96,
+                    "liquidity": liquidity,
+                    "fee_tier": str(state["fee_tier"]),
+                }
+            )
+            continue
+
         return None
-    if route["zero_for_one"]:
-        return raw_price * decimal_factor * fee_factor
-    return (1.0 / raw_price) * decimal_factor * fee_factor
+    return simulation_path
 
 
 def estimate_profit(path: list[dict], states: dict, prices: dict) -> dict | None:
-    multiplier = 1.0
-    for route in path:
-        route_mult = route_multiplier(route, states)
-        if route_mult is None or route_mult <= 0:
-            return None
-        multiplier *= route_mult
-
-    if multiplier < MIN_MULTIPLIER:
+    simulation_path = build_simulation_path(path, states)
+    if simulation_path is None:
         return None
 
     start = path[0]
+    start_decimals = int(start["token_in_decimals"])
     start_price = lookup_price(prices, start["chain"], start["token_in_address"], DAY_START_TS)
     if start_price is None:
         start_price = default_price_for_token(start["token_in_symbol"], start["token_in_address"])
     if start_price is None or start_price <= 0:
         return None
 
-    token_input = SIMULATION_NOTIONAL_USD / start_price
-    token_output = token_input * multiplier
-    estimated_profit_usd = (token_output - token_input) * start_price
+    # Seed optimizer from the same user-visible USD notional.
+    initial_token_input = (SIMULATION_NOTIONAL_USD / start_price) * (10**start_decimals)
+    if initial_token_input <= 0:
+        return None
+
+    fast_result = fast_v2_optimum(simulation_path)
+    if fast_result is not None:
+        optimal_input_raw, token_profit_raw, between = fast_result
+    else:
+        optimal_input_raw, token_profit_raw, between = 0.0, 0.0, [0.0]
+
+    # If closed-form v2 sizing is unavailable or numerically unhelpful, fall back to search.
+    if optimal_input_raw <= 0 or token_profit_raw <= 0:
+        optimal_input_raw, token_profit_raw, between = ternary_search(simulation_path, initial_token_input)
+
+    if optimal_input_raw <= 0 or token_profit_raw <= 0:
+        return None
+
+    token_input = optimal_input_raw / (10**start_decimals)
+    token_profit = token_profit_raw / (10**start_decimals)
+    token_output = token_input + token_profit
+    if token_input <= 0 or token_output <= token_input:
+        return None
+
+    multiplier = token_output / token_input
+    if multiplier < MIN_MULTIPLIER:
+        return None
+    estimated_profit_usd = token_profit * start_price
 
     return {
         "path_length": len(path),
@@ -83,9 +123,13 @@ def estimate_profit(path: list[dict], states: dict, prices: dict) -> dict | None
         "multiplier": multiplier,
         "log_gain": math.log(multiplier),
         "notional_usd": SIMULATION_NOTIONAL_USD,
+        "optimal_input_token": token_input,
+        "estimated_output_token": token_output,
+        "estimated_profit_token": token_profit,
         "estimated_profit_usd": estimated_profit_usd,
         "summary": route_summary(path),
         "path": path,
+        "between_hop_amounts_raw": between,
     }
 
 
